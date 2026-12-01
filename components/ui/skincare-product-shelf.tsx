@@ -19,6 +19,7 @@ import { BagPanel } from "./skincare/bag-panel";
 import { ProductDetail } from "./skincare/product-detail";
 import { ShelfRow } from "./skincare/shelf-row";
 import { useBag } from "./skincare/use-bag";
+import { useProductNavigation } from "./skincare/use-product-navigation";
 
 export { DEFAULT_PRODUCTS };
 export type { Product, ProductShelfProps } from "@/types/skincare";
@@ -27,15 +28,13 @@ const PRODUCTS_PER_ROW = 4;
 const ROW_LABELS = ["Skincare", "Treatments and fragrance", "Body and lips"];
 
 export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", className, children }: ProductShelfProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const { openId, direction, awayIds, index, open, close, go } = useProductNavigation(products);
   const bagButtonRef = useRef<HTMLButtonElement | null>(null);
   const bag = useBag(bagButtonRef);
   const [isBagOpen, setIsBagOpen] = useState(false);
   const buttonsRef = useRef(new Map<string, HTMLButtonElement>());
   const lastOpenIdRef = useRef<string | null>(null);
-  const openProduct = products.find((product) => product.id === openId) ?? null;
-
-  const close = useCallback(() => setOpenId(null), []);
+  const openProduct = index >= 0 ? products[index] : null;
 
   const registerButton = useCallback((id: string, button: HTMLButtonElement | null) => {
     if (button) buttonsRef.current.set(id, button);
@@ -51,11 +50,16 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
     }
     lastOpenIdRef.current = openId;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isBagOpen) close();
+      if (isBagOpen) return;
+      if (event.key === "Escape") close();
+      // Las flechas pertenecen al selector de tamaño cuando tiene el foco.
+      if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "ArrowRight") go(1);
+      if (event.key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openId, isBagOpen, close]);
+  }, [openId, isBagOpen, close, go]);
 
   const closeBag = useCallback(() => setIsBagOpen(false), []);
 
@@ -104,8 +108,8 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
                 label={label}
                 products={products.slice(row * PRODUCTS_PER_ROW, (row + 1) * PRODUCTS_PER_ROW)}
                 currency={currency}
-                openId={openId}
-                onOpen={setOpenId}
+                awayIds={awayIds}
+                onOpen={open}
                 registerButton={registerButton}
               />
             ))}
@@ -114,10 +118,14 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
           <AnimatePresence>
             {openProduct && (
               <ProductDetail
-                key={openProduct.id}
+                key="product-page"
                 product={openProduct}
+                index={index}
+                total={products.length}
+                direction={direction}
                 currency={currency}
                 onClose={close}
+                onGo={go}
                 onAdd={(size, quantity, from) => bag.add({ product: openProduct, size, quantity }, from)}
               />
             )}

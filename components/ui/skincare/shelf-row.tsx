@@ -6,12 +6,12 @@ type ShelfRowProps = {
   label: string;
   products: Product[];
   currency: string;
-  openId: string | null;
+  awayIds: string[];
   onOpen: (id: string) => void;
   registerButton: (id: string, button: HTMLButtonElement | null) => void;
 };
 
-export function ShelfRow({ label, products, currency, openId, onOpen, registerButton }: ShelfRowProps) {
+export function ShelfRow({ label, products, currency, awayIds, onOpen, registerButton }: ShelfRowProps) {
   return (
     <section aria-label={label} className="relative mb-14">
       <div className="relative z-10 grid grid-cols-4 items-end gap-3 px-3 sm:gap-8 sm:px-8">
@@ -20,7 +20,7 @@ export function ShelfRow({ label, products, currency, openId, onOpen, registerBu
             key={product.id}
             product={product}
             currency={currency}
-            isOpen={openId === product.id}
+            isAway={awayIds.includes(product.id)}
             onOpen={onOpen}
             registerButton={registerButton}
           />

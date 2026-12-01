@@ -9,13 +9,14 @@ import { usePointerLight } from "./use-pointer-light";
 type ProductItemProps = {
   product: Product;
   currency: string;
-  isOpen: boolean;
+  /** Está en su página: aquí queda su hueco. */
+  isAway: boolean;
   onOpen: (id: string) => void;
   /** Registra el botón para devolverle el foco al cerrar la página. */
   registerButton: (id: string, button: HTMLButtonElement | null) => void;
 };
 
-export function ProductItem({ product, currency, isOpen, onOpen, registerButton }: ProductItemProps) {
+export function ProductItem({ product, currency, isAway, onOpen, registerButton }: ProductItemProps) {
   const reduceMotion = useReducedMotion();
   const { light, lightHandlers } = usePointerLight();
   const lift = useSpring(0, LIFT_SPRING);
@@ -32,7 +33,7 @@ export function ProductItem({ product, currency, isOpen, onOpen, registerButton 
 
   return (
     <div data-slot="product" className="flex flex-col items-center transition-opacity duration-300">
-      {isOpen ? (
+      {isAway ? (
         <div className="aspect-[2/3] w-full max-w-[160px]" />
       ) : (
         <motion.button

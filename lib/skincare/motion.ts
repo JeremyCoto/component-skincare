@@ -51,3 +51,8 @@ export const LIGHT_CAP_SHIFT = 0.08;
 export const LIQUID_TILT_PER_TURN = 3.2;
 export const LIQUID_MAX_TILT = 5;
 export const LIQUID_SPRING = { stiffness: 90, damping: 8, mass: 1 } as const;
+
+/** Paso entre productos: distancia del envase y del texto, y gesto mínimo para cambiar. */
+export const STAGE_TRAVEL = 220;
+export const PANEL_TRAVEL = 20;
+export const SWIPE_DISTANCE = 56;

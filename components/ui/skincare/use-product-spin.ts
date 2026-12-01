@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
-import { ARRIVAL_SPIN, DRAG_DECELERATION, DRAG_PX_PER_TURN, DRAG_SAMPLES, DRAG_SETTLE } from "@/lib/skincare/motion";
+import {
+  ARRIVAL_SPIN,
+  DRAG_DECELERATION,
+  DRAG_PX_PER_TURN,
+  DRAG_SAMPLES,
+  DRAG_SETTLE,
+  SPRING,
+} from "@/lib/skincare/motion";
+import type { Direction } from "@/types/navigation";
 
 type Sample = { x: number; t: number };
 type Drag = { x: number; turns: number; samples: Sample[] };
@@ -20,7 +28,7 @@ const snapToSide = (turns: number) => Math.round(turns * 2) / 2;
 const isBackSide = (turns: number) => Math.abs(snapToSide(turns) % 1) === 0.5;
 
 /** Giro del envase: una vuelta al llegar, arrastre con inercia y cambio entre frente y parte de atrás. */
-export function useProductSpin() {
+export function useProductSpin(productId: string, direction: Direction, isClosing: boolean) {
   const reduceMotion = useReducedMotion();
   const spin = useMotionValue(0);
   const drag = useRef<Drag | null>(null);
@@ -30,10 +38,28 @@ export function useProductSpin() {
   useMotionValueEvent(spin, "change", (turns) => setIsBack(isBackSide(turns)));
 
   useEffect(() => {
-    if (reduceMotion) return;
-    const arrival = animate(spin, 1, ARRIVAL_SPIN);
+    // Cada producto llega con una vuelta y termina mirando al frente, en el sentido del cambio.
+    const turns = spin.get();
+    const front = direction < 0 ? Math.ceil(turns) - 1 : Math.floor(turns) + 1;
+    if (reduceMotion) {
+      spin.jump(0);
+      return;
+    }
+    const arrival = animate(spin, front, direction === 0 ? ARRIVAL_SPIN : { ...ARRIVAL_SPIN, delay: 0 });
     return () => arrival.stop();
-  }, [spin, reduceMotion]);
+  }, [spin, reduceMotion, productId, direction]);
+
+  useEffect(() => {
+    // Vuelve a la repisa mirando al frente, sin saltos al llegar.
+    if (!isClosing) return;
+    const front = Math.round(spin.get());
+    if (reduceMotion) {
+      spin.jump(front);
+      return;
+    }
+    const homecoming = animate(spin, front, SPRING);
+    return () => homecoming.stop();
+  }, [spin, reduceMotion, isClosing]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
