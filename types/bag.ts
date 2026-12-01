@@ -6,4 +6,4 @@ export type BagLine = { product: Product; size: string; quantity: number };
 export type Rect = { x: number; y: number; width: number; height: number };
 
 /** Miniatura que viaja desde el producto hasta la bolsa. */
-export type BagFlight = { id: number; product: Product; quantity: number; from: Rect; to: Rect };
+export type BagFlight = { id: number; product: Product; size: string; quantity: number; from: Rect; to: Rect };

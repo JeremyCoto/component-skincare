@@ -11,7 +11,7 @@ const centerOf = (start: number, length: number) => start + length / 2;
 
 /** Copias del producto que viajan hasta la bolsa; son decorativas. */
 export function BagFlights({ flights, onLand }: BagFlightsProps) {
-  return flights.map(({ id, product, from, to }) => (
+  return flights.map(({ id, product, size, from, to }) => (
     <motion.div
       key={id}
       aria-hidden
@@ -33,7 +33,7 @@ export function BagFlights({ flights, onLand }: BagFlightsProps) {
       }}
       onAnimationComplete={() => onLand(id)}
     >
-      <ProductArt product={product} className="size-full" />
+      <ProductArt product={product} size={size} className="size-full" />
     </motion.div>
   ));
 }

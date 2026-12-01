@@ -22,10 +22,12 @@ type ProductArtProps = {
   product: Product;
   /** Vueltas del envase: los enteros muestran el frente y las mitades, la parte de atrás. */
   spin?: MotionValue<number>;
+  /** Tamaño impreso en la etiqueta; por defecto, el primero. */
+  size?: string;
   className?: string;
 };
 
-export function ProductArt({ product, spin, className }: ProductArtProps) {
+export function ProductArt({ product, spin, size = product.sizes[0], className }: ProductArtProps) {
   const id = "ps" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const shape = SHAPES[product.kind];
   const { print, box } = shape;
@@ -72,10 +74,10 @@ export function ProductArt({ product, spin, className }: ProductArtProps) {
           </>
         )}
         <motion.g style={{ x }}>
-          <ProductPrint product={product} print={print} offset={0} />
+          <ProductPrint product={product} print={print} offset={0} size={size} />
           {/* La parte de atrás solo se dibuja donde el envase puede girar */}
           {spin && <ProductBackPrint product={product} print={print} offset={period / 2} />}
-          <ProductPrint product={product} print={print} offset={period} />
+          <ProductPrint product={product} print={print} offset={period} size={size} />
         </motion.g>
         {/* El estampado se oscurece al curvarse hacia los lados */}
         <rect x={box.x} y={print.y - 2} width={box.w} height={print.h + 4} fill={`url(#${id}-wrap)`} opacity="0.5" />

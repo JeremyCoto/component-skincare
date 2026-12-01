@@ -30,7 +30,7 @@ export function BagLineItem({ line, currency, onQuantityChange, onRemove }: BagL
     >
       <div className="flex gap-5 py-5">
         <div aria-hidden className="w-[84px] shrink-0">
-          <ProductArt product={product} className="mx-auto h-[108px] w-[72px]" />
+          <ProductArt product={product} size={size} className="mx-auto h-[108px] w-[72px]" />
           <div className="relative -mt-[5px] h-[6px] rounded-[1px] bg-[linear-gradient(to_bottom,#ffffff,#e6e6ea)] shadow-[0_8px_14px_-6px_rgba(0,0,0,0.2)]" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col">

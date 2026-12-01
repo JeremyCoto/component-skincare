@@ -31,6 +31,7 @@ export function useBag(buttonRef: RefObject<HTMLButtonElement | null>) {
     const flight: BagFlight = {
       id: nextFlightId.current++,
       product: line.product,
+      size: line.size,
       quantity: line.quantity,
       from: toRect(from),
       to: toRect(button.getBoundingClientRect()),

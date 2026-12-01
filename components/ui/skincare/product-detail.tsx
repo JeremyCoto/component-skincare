@@ -53,7 +53,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
         transition={FADE}
       />
       <div className="relative mx-auto grid min-h-full max-w-[1080px] grid-cols-1 items-center gap-8 px-5 pt-20 pb-12 md:grid-cols-[1.05fr_1fr] md:gap-14">
-        <ProductStage product={product} />
+        <ProductStage product={product} size={size} />
 
         <motion.div
           initial={{ opacity: 0, x: PANEL_OFFSET }}

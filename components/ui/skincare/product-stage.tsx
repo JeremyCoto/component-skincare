@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { FADE, SPRING } from "@/lib/skincare/motion";
+import { sizeScale } from "@/lib/skincare/price";
 import type { Product } from "@/types/skincare";
 import { ProductArt } from "./product-art";
 import { pageZoom } from "./products";
@@ -11,7 +12,7 @@ import { useProductSpin } from "./use-product-spin";
 const STANDING_POINT = "50% 96.7%";
 
 /** El producto que llega desde la repisa, apoyado en una superficie blanca. */
-export function ProductStage({ product }: { product: Product }) {
+export function ProductStage({ product, size }: { product: Product; size: string }) {
   const { spin, isBack, flip, dragHandlers } = useProductSpin();
 
   return (
@@ -28,11 +29,11 @@ export function ProductStage({ product }: { product: Product }) {
           className="pointer-events-none size-full"
           style={{ transformOrigin: STANDING_POINT }}
           initial={{ scale: 1 }}
-          animate={{ scale: pageZoom(product.kind) }}
+          animate={{ scale: pageZoom(product.kind) * sizeScale(product, size) }}
           exit={{ scale: 1 }}
           transition={SPRING}
         >
-          <ProductArt product={product} spin={spin} className="size-full" />
+          <ProductArt product={product} spin={spin} size={size} className="size-full" />
         </motion.div>
       </motion.div>
       <motion.div

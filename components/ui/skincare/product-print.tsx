@@ -2,10 +2,10 @@ import { BRAND } from "@/lib/skincare/brand";
 import { hexRgb, toCss } from "@/lib/skincare/color";
 import type { Product, Shape } from "@/types/skincare";
 
-type ProductPrintProps = { product: Product; print: Shape["print"]; offset: number };
+type ProductPrintProps = { product: Product; print: Shape["print"]; offset: number; size: string };
 
 /** Texto impreso en el envase (y su etiqueta de papel), desplazado en horizontal. */
-export function ProductPrint({ product, print, offset }: ProductPrintProps) {
+export function ProductPrint({ product, print, offset, size }: ProductPrintProps) {
   const centerX = print.x + print.w / 2;
   const nameSize = Math.min(10.5, print.w * 0.12, (print.w * 1.12) / product.short.length);
   const subSize = Math.min(7, print.w * 0.08, (print.w * 1.25) / (product.sub ?? "").length);
@@ -57,7 +57,7 @@ export function ProductPrint({ product, print, offset }: ProductPrintProps) {
         fontSize={Math.min(5.8, print.w * 0.07)}
         textAnchor="middle"
       >
-        {product.sizes[0]}
+        {size}
       </text>
     </g>
   );
