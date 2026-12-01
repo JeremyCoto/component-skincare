@@ -1,0 +1,11 @@
+This project reproduces "Skincare Product Shelf" (Product Shelf), designed and
+built by Aakash Mehra (@aakashmehra, https://aakashmehra.com).
+
+Source:  https://21st.dev/@aakashmehra/components/skincare-product-shelf
+License: MIT, as listed on the component page (published 2026-11-06)
+
+Changes from the original:
+- The brand shown in the header and on the packs is LUMÉA.
+- The single source file is split into typed modules.
+- Accessibility: focus returns to the product on close, the shelf is inert
+  while a product is open, and the star rating is announced.
