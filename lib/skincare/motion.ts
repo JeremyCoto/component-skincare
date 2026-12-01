@@ -56,3 +56,8 @@ export const LIQUID_SPRING = { stiffness: 90, damping: 8, mass: 1 } as const;
 export const STAGE_TRAVEL = 220;
 export const PANEL_TRAVEL = 20;
 export const SWIPE_DISTANCE = 56;
+
+/** Entrada de la repisa, en milisegundos: las filas y, dentro de cada una, los productos. */
+export const ENTER_ROW_DELAY = 70;
+export const ENTER_PRODUCT_DELAY = 45;
+export const ENTER_PRODUCT_START = 110;

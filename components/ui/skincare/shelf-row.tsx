@@ -1,8 +1,10 @@
+import { ENTER_PRODUCT_DELAY, ENTER_PRODUCT_START, ENTER_ROW_DELAY } from "@/lib/skincare/motion";
 import type { Product } from "@/types/skincare";
 import { ProductItem } from "./product-item";
 import { Shelf } from "./shelf";
 
 type ShelfRowProps = {
+  row: number;
   label: string;
   products: Product[];
   currency: string;
@@ -11,14 +13,17 @@ type ShelfRowProps = {
   registerButton: (id: string, button: HTMLButtonElement | null) => void;
 };
 
-export function ShelfRow({ label, products, currency, awayIds, onOpen, registerButton }: ShelfRowProps) {
+export function ShelfRow({ row, label, products, currency, awayIds, onOpen, registerButton }: ShelfRowProps) {
+  const rowDelay = row * ENTER_ROW_DELAY;
+
   return (
     <section aria-label={label} className="relative mb-14">
       <div className="relative z-10 grid grid-cols-4 items-end gap-3 px-3 sm:gap-8 sm:px-8">
-        {products.map((product) => (
+        {products.map((product, column) => (
           <ProductItem
             key={product.id}
             product={product}
+            enterDelay={rowDelay + ENTER_PRODUCT_START + column * ENTER_PRODUCT_DELAY}
             currency={currency}
             isAway={awayIds.includes(product.id)}
             onOpen={onOpen}
@@ -26,7 +31,7 @@ export function ShelfRow({ label, products, currency, awayIds, onOpen, registerB
           />
         ))}
       </div>
-      <Shelf />
+      <Shelf enterDelay={rowDelay} />
       <div className="mt-5 grid grid-cols-4 gap-3 px-3 sm:gap-8 sm:px-8">
         {products.map((product) => (
           <div key={product.id} className="text-center">

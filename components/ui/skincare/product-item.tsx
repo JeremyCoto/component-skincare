@@ -8,6 +8,8 @@ import { usePointerLight } from "./use-pointer-light";
 
 type ProductItemProps = {
   product: Product;
+  /** Retraso de la entrada, en milisegundos. */
+  enterDelay: number;
   currency: string;
   /** Está en su página: aquí queda su hueco. */
   isAway: boolean;
@@ -16,7 +18,7 @@ type ProductItemProps = {
   registerButton: (id: string, button: HTMLButtonElement | null) => void;
 };
 
-export function ProductItem({ product, currency, isAway, onOpen, registerButton }: ProductItemProps) {
+export function ProductItem({ product, enterDelay, currency, isAway, onOpen, registerButton }: ProductItemProps) {
   const reduceMotion = useReducedMotion();
   const { light, lightHandlers } = usePointerLight();
   const lift = useSpring(0, LIFT_SPRING);
@@ -32,7 +34,11 @@ export function ProductItem({ product, currency, isAway, onOpen, registerButton 
   };
 
   return (
-    <div data-slot="product" className="flex flex-col items-center transition-opacity duration-300">
+    <div
+      data-slot="product"
+      className="flex flex-col items-center transition-opacity duration-300 motion-safe:animate-product-in"
+      style={{ animationDelay: `${enterDelay}ms` }}
+    >
       {isAway ? (
         <div className="aspect-[2/3] w-full max-w-[160px]" />
       ) : (

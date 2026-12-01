@@ -105,6 +105,7 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
             {ROW_LABELS.map((label, row) => (
               <ShelfRow
                 key={label}
+                row={row}
                 label={label}
                 products={products.slice(row * PRODUCTS_PER_ROW, (row + 1) * PRODUCTS_PER_ROW)}
                 currency={currency}
