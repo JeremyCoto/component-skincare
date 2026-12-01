@@ -60,7 +60,7 @@ export default function Page() {
 | `products` | `Product[]` | `DEFAULT_PRODUCTS` | Productos; se muestran hasta 12, en filas de 4 |
 | `currency` | `string` | `"$"` | Símbolo que precede al precio |
 | `className` | `string` | — | Clases del contenedor |
-| `children` | `ReactNode` | — | Contenido adicional, como un crédito |
+| `children` | `ReactNode` | — | Contenido adicional sobre el estante |
 
 ### Personalización
 

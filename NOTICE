@@ -6,6 +6,8 @@ License: MIT, as listed on the component page (published 2026-11-06)
 
 Changes from the original:
 - The brand shown in the header and on the packs is LUMÉA.
+- The demo page does not show the on-screen author link; credit is kept in
+  this file, LICENSE, README.md and the component header.
 - The single source file is split into typed modules.
 - Accessibility: focus returns to the product on close, the shelf is inert
   while a product is open, and the star rating is announced.
