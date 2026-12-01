@@ -10,9 +10,12 @@ Un estante de skincare interactivo con doce productos **dibujados por completo e
 
 - **Sin imágenes:** reflejos, vidrio, líquido, tapas estriadas y sombras son vectores y degradados SVG.
 - **Transición continua:** el mismo producto viaja entre la repisa y su página, con un spring sin rebote.
-- **Giro con arrastre:** 380 px equivalen a una vuelta. Al soltar, conserva la inercia y termina mirando al frente.
-- **Página de producto:** tamaños y precios, cantidad, bolsa y secciones desplegables. Es una demo, sin pagos ni servidor.
-- **Accesible:** navegación con teclado, Escape para cerrar, foco que vuelve al producto y giro desactivado con movimiento reducido.
+- **Envase completo:** gira con el dedo o el ratón y se detiene de frente o de espaldas. El reverso lleva ingredientes, modo de uso y código de barras.
+- **Materiales con vida:** los reflejos siguen al puntero y el líquido se inclina con la velocidad del giro.
+- **Paso entre productos:** con botones, las flechas del teclado o deslizando. Al cerrar, cada uno vuelve a su sitio.
+- **Bolsa:** el producto vuela hasta ella y se apoya en su propia repisa, con cantidades y subtotal. Es una demo, sin pagos ni servidor.
+- **Tamaños:** el envase, la etiqueta y el precio cambian juntos, y solo ruedan las cifras que cambian.
+- **Accesible:** todo funciona con teclado, el foco vuelve a su origen y hay alternativas para movimiento reducido.
 - **Adaptable:** de 375 px a escritorio.
 
 ![Página de producto de LUMÉA](docs/preview-product.png)
@@ -68,7 +71,7 @@ export default function Page() {
 | --- | --- |
 | Marca | `lib/skincare/brand.ts` |
 | Productos, textos, precios y colores | `lib/skincare/products.ts` |
-| Springs, duraciones y arrastre | `lib/skincare/motion.ts` |
+| Animaciones, gestos, luz y líquido | `lib/skincare/motion.ts` |
 | Forma de los envases | `components/ui/skincare/products/` |
 
 ## Estructura
@@ -81,18 +84,24 @@ components/ui/
     ├── shelf*.tsx                Repisas y filas
     ├── product-item.tsx          Producto en la repisa
     ├── product-art*.tsx          Dibujo SVG, degradados y recorte
-    ├── product-print.tsx         Etiqueta impresa
+    ├── product-print.tsx         Frente de la etiqueta
+    ├── product-back-print.tsx    Reverso de la etiqueta
+    ├── product-liquid.tsx        Líquido con inercia
     ├── product-detail.tsx        Página de producto
     ├── product-stage.tsx         Producto ampliado
-    ├── use-product-spin.ts       Giro, arrastre e inercia
+    ├── product-info.tsx          Textos, precio y compra
+    ├── product-pager.tsx         Paso entre productos
+    ├── rolling-price.tsx         Precio animado
+    ├── bag-*.tsx                 Botón, panel, líneas y vuelo a la bolsa
+    ├── use-*.ts                  Giro, luz, gestos, navegación y bolsa
     └── products/                 Los nueve tipos de envase
-lib/skincare/                     Marca, productos, animación, color y precios
+lib/skincare/                     Marca, productos, animación, bolsa, color y precios
 types/                            Tipos compartidos
 ```
 
 ## Cómo funciona el giro
 
-No usa 3D. La etiqueta se dibuja dos veces y se desliza en horizontal dentro del contorno del envase. Un degradado la oscurece en los bordes y crea la sensación de que rodea un cilindro.
+No usa 3D. El frente se dibuja dos veces, con el reverso en medio, y todo se desliza en horizontal dentro del contorno del envase. Un degradado la oscurece en los bordes y crea la sensación de que rodea un cilindro.
 
 ## Créditos y licencia
 

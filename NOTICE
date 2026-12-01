@@ -11,3 +11,6 @@ Changes from the original:
 - The single source file is split into typed modules.
 - Accessibility: focus returns to the product on close, the shelf is inert
   while a product is open, and the star rating is announced.
+- Added: bag panel and fly-to-bag, back of pack, pointer-driven light, liquid
+  inertia, product-to-product navigation, size-aware packs, rolling prices,
+  hover lift and shelf entrance.
