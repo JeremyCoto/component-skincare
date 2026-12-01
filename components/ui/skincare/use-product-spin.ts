@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
-import { animate, useMotionValue, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
 import { ARRIVAL_SPIN, DRAG_DECELERATION, DRAG_PX_PER_TURN, DRAG_SAMPLES, DRAG_SETTLE } from "@/lib/skincare/motion";
 
 type Sample = { x: number; t: number };
@@ -14,11 +14,20 @@ const pointerVelocity = (samples: Sample[]) => {
   return last.t > first.t ? ((last.x - first.x) / (last.t - first.t)) * 1000 : 0;
 };
 
-/** Giro del envase: una vuelta al llegar y arrastre con inercia que termina mirando al frente. */
+/** Redondea a la media vuelta más cercana: frente o parte de atrás. */
+const snapToSide = (turns: number) => Math.round(turns * 2) / 2;
+
+const isBackSide = (turns: number) => Math.abs(snapToSide(turns) % 1) === 0.5;
+
+/** Giro del envase: una vuelta al llegar, arrastre con inercia y cambio entre frente y parte de atrás. */
 export function useProductSpin() {
   const reduceMotion = useReducedMotion();
   const spin = useMotionValue(0);
   const drag = useRef<Drag | null>(null);
+
+  const [isBack, setIsBack] = useState(false);
+
+  useMotionValueEvent(spin, "change", (turns) => setIsBack(isBackSide(turns)));
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -50,11 +59,19 @@ export function useProductSpin() {
     if (!current) return;
     const velocity = -pointerVelocity(current.samples) / DRAG_PX_PER_TURN;
     const projected = spin.get() + ((velocity / 1000) * DRAG_DECELERATION) / (1 - DRAG_DECELERATION);
-    animate(spin, Math.round(projected), { ...DRAG_SETTLE, velocity });
+    animate(spin, snapToSide(projected), { ...DRAG_SETTLE, velocity });
+  };
+
+  const flip = () => {
+    const target = snapToSide(spin.get()) + 0.5;
+    if (reduceMotion) spin.jump(target);
+    else animate(spin, target, DRAG_SETTLE);
   };
 
   return {
     spin,
+    isBack,
+    flip,
     dragHandlers: { onPointerDown, onPointerMove, onPointerUp: onPointerEnd, onPointerCancel: onPointerEnd },
   };
 }

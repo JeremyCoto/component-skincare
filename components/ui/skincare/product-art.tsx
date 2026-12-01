@@ -5,6 +5,7 @@ import { motion, useMotionValue, useTransform, type MotionValue } from "motion/r
 import { hexRgb, luminance, toCss } from "@/lib/skincare/color";
 import type { Product } from "@/types/skincare";
 import { ProductArtDefs } from "./product-art-defs";
+import { ProductBackPrint } from "./product-back-print";
 import { ProductPrint } from "./product-print";
 import { SHAPES } from "./products";
 
@@ -19,7 +20,7 @@ const bodyOpacity = (isGlass: boolean | undefined, isBright: boolean) => {
 
 type ProductArtProps = {
   product: Product;
-  /** Vueltas del envase; los enteros miran al frente. */
+  /** Vueltas del envase: los enteros muestran el frente y las mitades, la parte de atrás. */
   spin?: MotionValue<number>;
   className?: string;
 };
@@ -72,6 +73,8 @@ export function ProductArt({ product, spin, className }: ProductArtProps) {
         )}
         <motion.g style={{ x }}>
           <ProductPrint product={product} print={print} offset={0} />
+          {/* La parte de atrás solo se dibuja donde el envase puede girar */}
+          {spin && <ProductBackPrint product={product} print={print} offset={period / 2} />}
           <ProductPrint product={product} print={print} offset={period} />
         </motion.g>
         {/* El estampado se oscurece al curvarse hacia los lados */}

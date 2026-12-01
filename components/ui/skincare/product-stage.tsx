@@ -12,7 +12,7 @@ const STANDING_POINT = "50% 96.7%";
 
 /** El producto que llega desde la repisa, apoyado en una superficie blanca. */
 export function ProductStage({ product }: { product: Product }) {
-  const { spin, dragHandlers } = useProductSpin();
+  const { spin, isBack, flip, dragHandlers } = useProductSpin();
 
   return (
     <div className="relative flex flex-col items-center justify-center md:h-[calc(100dvh-7rem)]">
@@ -43,7 +43,17 @@ export function ProductStage({ product }: { product: Product }) {
         exit={{ opacity: 0 }}
         transition={FADE}
       />
-      <p className="mt-6 text-[12px] text-[#8f8982]">Drag to turn</p>
+      <p className="mt-4 flex items-center gap-1 text-[12px] text-[#6f6a64]">
+        Drag to turn
+        <span aria-hidden>·</span>
+        <button
+          type="button"
+          onClick={flip}
+          className="rounded-md px-1 py-2 text-[#111111] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-[#111111]"
+        >
+          {isBack ? "See the front" : "See the back"}
+        </button>
+      </p>
     </div>
   );
 }
