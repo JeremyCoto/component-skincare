@@ -43,3 +43,11 @@ export const LIGHT_SPRING = { stiffness: 110, damping: 24 } as const;
 /** Recorrido de los reflejos (respecto al ancho del envase) y del degradado de la tapa. */
 export const LIGHT_TRAVEL = 0.05;
 export const LIGHT_CAP_SHIFT = 0.08;
+
+/**
+ * Líquido: inclinación (en unidades del dibujo) por cada vuelta por segundo y su límite.
+ * Es el único spring con una leve oscilación, como la de un líquido real.
+ */
+export const LIQUID_TILT_PER_TURN = 3.2;
+export const LIQUID_MAX_TILT = 5;
+export const LIQUID_SPRING = { stiffness: 90, damping: 8, mass: 1 } as const;

@@ -7,6 +7,7 @@ import { LIFT_DISTANCE, LIGHT_TRAVEL } from "@/lib/skincare/motion";
 import type { Product } from "@/types/skincare";
 import { ProductArtDefs } from "./product-art-defs";
 import { ProductBackPrint } from "./product-back-print";
+import { ProductLiquid } from "./product-liquid";
 import { ProductPrint } from "./product-print";
 import { SHAPES } from "./products";
 
@@ -80,15 +81,7 @@ export function ProductArt({ product, spin, lift, light, size = product.sizes[0]
         <g clipPath={`url(#${id}-clip)`}>
           {product.glass && shape.fill !== undefined && (
             <>
-              <rect
-                x={box.x + 3}
-                y={shape.fill}
-                width={box.w - 6}
-                height={286 - shape.fill - 9}
-                fill={`url(#${id}-liquid)`}
-                opacity="0.75"
-              />
-              <rect x={box.x + 3} y={shape.fill} width={box.w - 6} height="1.6" fill="#fff" opacity="0.45" />
+              <ProductLiquid id={id} box={box} level={shape.fill} spin={spin} />
               {shape.tube && (
                 <rect x="98.6" y={box.y - 4} width="2.8" height={286 - box.y - 4} fill="#fff" opacity="0.4" />
               )}
