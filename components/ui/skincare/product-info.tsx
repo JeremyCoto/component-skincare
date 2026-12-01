@@ -33,9 +33,11 @@ export function ProductInfo({ product, currency, size, onSizeChange, onAdd }: Pr
         <span className="text-[24px] font-semibold tracking-[-0.01em]">
           <RollingPrice value={price} currency={currency} />
         </span>
+        {/* Texto normal: el tachado no atraviesa las cifras animadas */}
         {product.compareAt && (
           <span className="text-[17px] text-[#8f8982] line-through">
-            <RollingPrice value={product.compareAt * (price / product.price)} currency={currency} />
+            {currency}
+            {(product.compareAt * (price / product.price)).toFixed(2)}
           </span>
         )}
       </div>

@@ -101,7 +101,7 @@ types/                            Tipos compartidos
 
 ## Cómo funciona el giro
 
-No usa 3D. El frente se dibuja dos veces, con el reverso en medio, y todo se desliza en horizontal dentro del contorno del envase. Un degradado la oscurece en los bordes y crea la sensación de que rodea un cilindro.
+No usa 3D. El frente se dibuja dos veces, con el reverso en medio, y todo se desliza en horizontal dentro del contorno del envase. Un degradado oscurece los bordes y crea la sensación de que el estampado rodea un cilindro.
 
 ## Créditos y licencia
 
