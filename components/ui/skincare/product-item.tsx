@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { SPRING } from "@/lib/skincare/motion";
+import { motion, useReducedMotion, useSpring } from "motion/react";
+import { LIFT_SPRING, SPRING } from "@/lib/skincare/motion";
 import type { Product } from "@/types/skincare";
 import { ProductArt } from "./product-art";
 
@@ -15,8 +15,21 @@ type ProductItemProps = {
 };
 
 export function ProductItem({ product, currency, isOpen, onOpen, registerButton }: ProductItemProps) {
+  const reduceMotion = useReducedMotion();
+  const lift = useSpring(0, LIFT_SPRING);
+
+  const raise = () => {
+    if (!reduceMotion) lift.set(1);
+  };
+  const lower = () => lift.set(0);
+
+  const handleClick = () => {
+    lift.jump(0);
+    onOpen(product.id);
+  };
+
   return (
-    <div className="flex flex-col items-center">
+    <div data-slot="product" className="flex flex-col items-center transition-opacity duration-300">
       {isOpen ? (
         <div className="aspect-[2/3] w-full max-w-[160px]" />
       ) : (
@@ -24,12 +37,16 @@ export function ProductItem({ product, currency, isOpen, onOpen, registerButton 
           ref={(button) => registerButton(product.id, button)}
           layoutId={`product-${product.id}`}
           type="button"
-          onClick={() => onOpen(product.id)}
+          onClick={handleClick}
+          onHoverStart={raise}
+          onHoverEnd={lower}
+          onFocus={(event) => event.currentTarget.matches(":focus-visible") && raise()}
+          onBlur={lower}
           aria-label={`${product.name}, ${currency}${product.price}`}
           transition={SPRING}
           className="relative aspect-[2/3] w-full max-w-[160px] cursor-pointer rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
         >
-          <ProductArt product={product} className="size-full" />
+          <ProductArt product={product} lift={lift} className="size-full" />
         </motion.button>
       )}
     </div>

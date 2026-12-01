@@ -94,7 +94,10 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
         />
 
         <LayoutGroup>
-          <main inert={openProduct !== null} className="mx-auto w-full max-w-[1080px] px-5 pt-16 pb-12">
+          <main
+            inert={openProduct !== null}
+            className="mx-auto w-full max-w-[1080px] px-5 pt-16 pb-12 pointer-fine:[&:has([data-slot=product]_button:hover)_[data-slot=product]:not(:has(button:hover))]:opacity-65"
+          >
             {ROW_LABELS.map((label, row) => (
               <ShelfRow
                 key={label}

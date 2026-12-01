@@ -33,3 +33,7 @@ export const FLIGHT_END_HEIGHT = 26;
 
 /** Cifras del precio. */
 export const DIGIT_TRANSITION = { type: "spring", bounce: 0, duration: 0.6 } as const;
+
+/** Hover y foco en la repisa: cuánto sube el producto, en unidades del dibujo (200 de ancho). */
+export const LIFT_DISTANCE = 5;
+export const LIFT_SPRING = { stiffness: 260, damping: 32 } as const;
