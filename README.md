@@ -73,11 +73,12 @@ export default function Page() {
 | Productos, textos, precios y colores | `lib/skincare/products.ts` |
 | Animaciones, gestos, luz y líquido | `lib/skincare/motion.ts` |
 | Forma de los envases | `components/ui/skincare/products/` |
+| Icono | `app/icon.svg`, `app/favicon.ico` y `app/apple-icon.png` |
 
 ## Estructura
 
 ```text
-app/                              Página de la demo, estilos y tokens
+app/                              Página de la demo, estilos, tokens e iconos
 components/ui/
 ├── skincare-product-shelf.tsx    Componente principal y API pública
 └── skincare/

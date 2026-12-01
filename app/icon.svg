@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- La É de LUMÉA: un acento sobre tres repisas. Las barras caen en la cuadrícula de 16 px para verse nítidas. -->
+  <rect width="32" height="32" rx="8" fill="#111" />
+  <path fill="#f3f1ed" d="M14 10h4l4-6h-4zM8 12h16v4H8zM8 18h12v4H8zM8 24h16v4H8z" />
+</svg>
