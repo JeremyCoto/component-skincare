@@ -17,6 +17,7 @@ export function ProductStage({ product }: { product: Product }) {
   return (
     <div className="relative flex flex-col items-center justify-center md:h-[calc(100dvh-7rem)]">
       <motion.div
+        data-turntable
         layoutId={`product-${product.id}`}
         transition={SPRING}
         className="relative z-10 aspect-[2/3] h-[44vh] cursor-grab touch-none select-none active:cursor-grabbing md:h-[62vh]"

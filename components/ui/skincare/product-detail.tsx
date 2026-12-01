@@ -16,11 +16,13 @@ type ProductDetailProps = {
   product: Product;
   currency: string;
   onClose: () => void;
-  onAdd: (size: string, quantity: number) => void;
+  /** `from` es el lugar del producto en pantalla, o `null` si está fuera de la vista. */
+  onAdd: (size: string, quantity: number, from: DOMRect | null) => void;
 };
 
 export function ProductDetail({ product, currency, onClose, onAdd }: ProductDetailProps) {
   const [size, setSize] = useState(product.sizes[0]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const price = sizePrice(product, size);
 
@@ -28,8 +30,15 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
     closeRef.current?.focus({ preventScroll: true });
   }, []);
 
+  const handleAdd = (quantity: number) => {
+    const rect = dialogRef.current?.querySelector("[data-turntable] svg")?.getBoundingClientRect();
+    const isVisible = rect !== undefined && rect.bottom > 0 && rect.top < window.innerHeight;
+    onAdd(size, quantity, isVisible ? rect : null);
+  };
+
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
@@ -77,7 +86,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
           </p>
 
           <SizePicker product={product} currency={currency} value={size} onChange={setSize} />
-          <PurchaseControls onAdd={(quantity) => onAdd(size, quantity)} />
+          <PurchaseControls onAdd={handleAdd} />
 
           <dl className="mt-6 grid gap-1 text-[14px] leading-snug">
             <div className="flex gap-2">

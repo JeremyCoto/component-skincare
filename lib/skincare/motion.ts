@@ -23,3 +23,13 @@ export const ADDED_LABEL_MS = 1800;
 
 /** Panel de la bolsa: el mismo spring, sin rebote. */
 export const BAG_PANEL_TRANSITION = { type: "spring", bounce: 0, duration: 0.5 } as const;
+
+/** Vuelo a la bolsa: la altura se adelanta a la horizontal para trazar un arco. */
+export const FLIGHT_DURATION = 0.75;
+export const FLIGHT_EASE_X = [0.5, 0, 0.2, 1] as const;
+export const FLIGHT_EASE_Y = [0.2, 0.6, 0.2, 1] as const;
+/** Alto de la miniatura al entrar en la bolsa, en píxeles. */
+export const FLIGHT_END_HEIGHT = 26;
+
+/** Cifras del precio. */
+export const DIGIT_TRANSITION = { type: "spring", bounce: 0, duration: 0.6 } as const;

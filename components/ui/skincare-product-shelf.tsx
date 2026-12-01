@@ -10,16 +10,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import { BRAND } from "@/lib/skincare/brand";
-import { addLine, bagCount, removeLine, setLineQuantity } from "@/lib/skincare/bag";
-import { BAG_BUMP_KEYFRAMES, BAG_BUMP_OPTIONS } from "@/lib/skincare/motion";
 import { DEFAULT_PRODUCTS } from "@/lib/skincare/products";
 import { cn } from "@/lib/utils";
-import type { BagLine } from "@/types/bag";
 import type { ProductShelfProps } from "@/types/skincare";
 import { BagButton } from "./skincare/bag-button";
+import { BagFlights } from "./skincare/bag-flights";
 import { BagPanel } from "./skincare/bag-panel";
 import { ProductDetail } from "./skincare/product-detail";
 import { ShelfRow } from "./skincare/shelf-row";
+import { useBag } from "./skincare/use-bag";
 
 export { DEFAULT_PRODUCTS };
 export type { Product, ProductShelfProps } from "@/types/skincare";
@@ -29,9 +28,9 @@ const ROW_LABELS = ["Skincare", "Treatments and fragrance", "Body and lips"];
 
 export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", className, children }: ProductShelfProps) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const [bag, setBag] = useState<BagLine[]>([]);
+  const bagButtonRef = useRef<HTMLButtonElement | null>(null);
+  const bag = useBag(bagButtonRef);
   const [isBagOpen, setIsBagOpen] = useState(false);
-  const bagRef = useRef<HTMLButtonElement | null>(null);
   const buttonsRef = useRef(new Map<string, HTMLButtonElement>());
   const lastOpenIdRef = useRef<string | null>(null);
   const openProduct = products.find((product) => product.id === openId) ?? null;
@@ -62,7 +61,7 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
 
   useEffect(() => {
     if (!isBagOpen) return;
-    const bagButton = bagRef.current;
+    const bagButton = bagButtonRef.current;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeBag();
     };
@@ -72,12 +71,6 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
       bagButton?.focus({ preventScroll: true });
     };
   }, [isBagOpen, closeBag]);
-
-  const addToBag = (size: string, quantity: number) => {
-    if (!openProduct) return;
-    setBag((lines) => addLine(lines, { product: openProduct, size, quantity }));
-    bagRef.current?.animate(BAG_BUMP_KEYFRAMES, BAG_BUMP_OPTIONS);
-  };
 
   return (
     <div
@@ -93,9 +86,9 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
           {BRAND}
         </div>
         <BagButton
-          buttonRef={bagRef}
-          count={bagCount(bag)}
-          shownCount={bagCount(bag)}
+          buttonRef={bagButtonRef}
+          count={bag.count}
+          shownCount={bag.shownCount}
           isOpen={isBagOpen}
           onOpen={() => setIsBagOpen(true)}
         />
@@ -122,7 +115,7 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
                 product={openProduct}
                 currency={currency}
                 onClose={close}
-                onAdd={addToBag}
+                onAdd={(size, quantity, from) => bag.add({ product: openProduct, size, quantity }, from)}
               />
             )}
           </AnimatePresence>
@@ -130,14 +123,16 @@ export function ProductShelf({ products = DEFAULT_PRODUCTS, currency = "$", clas
         {children}
       </div>
 
+      <BagFlights flights={bag.flights} onLand={bag.land} />
+
       <AnimatePresence>
         {isBagOpen && (
           <BagPanel
-            lines={bag}
+            lines={bag.lines}
             currency={currency}
             onClose={closeBag}
-            onQuantityChange={(key, quantity) => setBag((lines) => setLineQuantity(lines, key, () => quantity))}
-            onRemove={(key) => setBag((lines) => removeLine(lines, key))}
+            onQuantityChange={bag.setQuantity}
+            onRemove={bag.remove}
           />
         )}
       </AnimatePresence>
