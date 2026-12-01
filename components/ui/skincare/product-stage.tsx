@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, type MotionValue } from "motion/react";
 import { FADE, SPRING } from "@/lib/skincare/motion";
 import { sizeScale } from "@/lib/skincare/price";
 import type { Product } from "@/types/skincare";
@@ -11,8 +11,10 @@ import { useProductSpin } from "./use-product-spin";
 /** Punto donde el envase toca la superficie. */
 const STANDING_POINT = "50% 96.7%";
 
+type ProductStageProps = { product: Product; size: string; light: MotionValue<number> };
+
 /** El producto que llega desde la repisa, apoyado en una superficie blanca. */
-export function ProductStage({ product, size }: { product: Product; size: string }) {
+export function ProductStage({ product, size, light }: ProductStageProps) {
   const { spin, isBack, flip, dragHandlers } = useProductSpin();
 
   return (
@@ -33,7 +35,7 @@ export function ProductStage({ product, size }: { product: Product; size: string
           exit={{ scale: 1 }}
           transition={SPRING}
         >
-          <ProductArt product={product} spin={spin} size={size} className="size-full" />
+          <ProductArt product={product} spin={spin} size={size} light={light} className="size-full" />
         </motion.div>
       </motion.div>
       <motion.div

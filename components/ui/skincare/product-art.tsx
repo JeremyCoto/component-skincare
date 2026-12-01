@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { hexRgb, luminance, toCss } from "@/lib/skincare/color";
-import { LIFT_DISTANCE } from "@/lib/skincare/motion";
+import { LIFT_DISTANCE, LIGHT_TRAVEL } from "@/lib/skincare/motion";
 import type { Product } from "@/types/skincare";
 import { ProductArtDefs } from "./product-art-defs";
 import { ProductBackPrint } from "./product-back-print";
@@ -25,12 +25,14 @@ type ProductArtProps = {
   spin?: MotionValue<number>;
   /** Elevación sobre la repisa, de 0 (apoyado) a 1. */
   lift?: MotionValue<number>;
+  /** Posición de la luz, de −1 (izquierda) a 1 (derecha). */
+  light?: MotionValue<number>;
   /** Tamaño impreso en la etiqueta; por defecto, el primero. */
   size?: string;
   className?: string;
 };
 
-export function ProductArt({ product, spin, lift, size = product.sizes[0], className }: ProductArtProps) {
+export function ProductArt({ product, spin, lift, light, size = product.sizes[0], className }: ProductArtProps) {
   const id = "ps" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const shape = SHAPES[product.kind];
   const { print, box } = shape;
@@ -39,6 +41,11 @@ export function ProductArt({ product, spin, lift, size = product.sizes[0], class
   const period = print.w * PRINT_PERIOD;
   const still = useMotionValue(0);
   const x = useTransform(spin ?? still, (turns) => -((((turns * period) % period) + period) % period));
+
+  const lightX = light ?? still;
+  const reflectionX = useTransform(lightX, (value) => value * box.w * LIGHT_TRAVEL);
+  const kickerX = useTransform(reflectionX, (value) => -value * 0.6);
+  const kickerOpacity = useTransform(lightX, (value) => 0.3 + Math.max(0, value) * 0.25);
 
   const elevation = lift ?? still;
   const liftY = useTransform(elevation, (value) => -value * LIFT_DISTANCE);
@@ -54,6 +61,7 @@ export function ProductArt({ product, spin, lift, size = product.sizes[0], class
         bodyAlpha={bodyOpacity(product.glass, isBright)}
         cap={product.cap}
         liquid={product.liquid ?? product.color}
+        light={lightX}
       />
 
       {/* Sombra de contacto: difusa alrededor y una línea oscura donde se apoya */}
@@ -99,34 +107,30 @@ export function ProductArt({ product, spin, lift, size = product.sizes[0], class
           <rect x={box.x} y={print.y - 2} width={box.w} height={print.h + 4} fill={`url(#${id}-wrap)`} opacity="0.5" />
           <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={`url(#${id}-shade)`} />
           {/* Reflejos: uno ancho y suave, uno nítido y otro tenue a la derecha */}
-          <rect
-            x={box.x + box.w * 0.07}
-            y={box.y + 4}
-            width={box.w * 0.11}
-            height={box.h - 8}
-            rx="3"
-            fill="#fff"
-            opacity={isBright ? 0.45 : 0.3}
-            filter={`url(#${id}-soft)`}
-          />
-          <rect
-            x={box.x + box.w * 0.11}
-            y={box.y + 6}
-            width={box.w * 0.028}
-            height={box.h - 12}
-            rx="1"
-            fill="#fff"
-            opacity="0.85"
-          />
-          <rect
-            x={box.x + box.w * 0.86}
-            y={box.y + 8}
-            width={box.w * 0.025}
-            height={box.h - 16}
-            rx="1"
-            fill="#fff"
-            opacity="0.3"
-          />
+          <motion.g style={{ x: reflectionX }}>
+            <rect
+              x={box.x + box.w * 0.07}
+              y={box.y + 4}
+              width={box.w * 0.11}
+              height={box.h - 8}
+              rx="3"
+              fill="#fff"
+              opacity={isBright ? 0.45 : 0.3}
+              filter={`url(#${id}-soft)`}
+            />
+            <rect
+              x={box.x + box.w * 0.11}
+              y={box.y + 6}
+              width={box.w * 0.028}
+              height={box.h - 12}
+              rx="1"
+              fill="#fff"
+              opacity="0.85"
+            />
+          </motion.g>
+          <motion.g style={{ x: kickerX, opacity: kickerOpacity }}>
+            <rect x={box.x + box.w * 0.86} y={box.y + 8} width={box.w * 0.025} height={box.h - 16} rx="1" fill="#fff" />
+          </motion.g>
         </g>
         <path d={shape.body} fill="none" stroke={toCss(color, 0.45, 0.45)} strokeWidth="0.7" />
         {shape.cap(id)}

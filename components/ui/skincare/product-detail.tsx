@@ -12,6 +12,7 @@ import { ProductStage } from "./product-stage";
 import { PurchaseControls } from "./purchase-controls";
 import { RollingPrice } from "./rolling-price";
 import { SizePicker } from "./size-picker";
+import { usePointerLight } from "./use-pointer-light";
 
 type ProductDetailProps = {
   product: Product;
@@ -25,6 +26,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
   const [size, setSize] = useState(product.sizes[0]);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const { light, lightHandlers } = usePointerLight();
   const price = sizePrice(product, size);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
   return (
     <motion.div
       ref={dialogRef}
+      {...lightHandlers}
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
@@ -53,7 +56,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
         transition={FADE}
       />
       <div className="relative mx-auto grid min-h-full max-w-[1080px] grid-cols-1 items-center gap-8 px-5 pt-20 pb-12 md:grid-cols-[1.05fr_1fr] md:gap-14">
-        <ProductStage product={product} size={size} />
+        <ProductStage product={product} size={size} light={light} />
 
         <motion.div
           initial={{ opacity: 0, x: PANEL_OFFSET }}

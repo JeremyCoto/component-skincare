@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useSpring } from "motion/react";
 import { LIFT_SPRING, SPRING } from "@/lib/skincare/motion";
 import type { Product } from "@/types/skincare";
 import { ProductArt } from "./product-art";
+import { usePointerLight } from "./use-pointer-light";
 
 type ProductItemProps = {
   product: Product;
@@ -16,6 +17,7 @@ type ProductItemProps = {
 
 export function ProductItem({ product, currency, isOpen, onOpen, registerButton }: ProductItemProps) {
   const reduceMotion = useReducedMotion();
+  const { light, lightHandlers } = usePointerLight();
   const lift = useSpring(0, LIFT_SPRING);
 
   const raise = () => {
@@ -42,11 +44,12 @@ export function ProductItem({ product, currency, isOpen, onOpen, registerButton 
           onHoverEnd={lower}
           onFocus={(event) => event.currentTarget.matches(":focus-visible") && raise()}
           onBlur={lower}
+          {...lightHandlers}
           aria-label={`${product.name}, ${currency}${product.price}`}
           transition={SPRING}
           className="relative aspect-[2/3] w-full max-w-[160px] cursor-pointer rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
         >
-          <ProductArt product={product} lift={lift} className="size-full" />
+          <ProductArt product={product} lift={lift} light={light} className="size-full" />
         </motion.button>
       )}
     </div>

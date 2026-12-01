@@ -37,3 +37,9 @@ export const DIGIT_TRANSITION = { type: "spring", bounce: 0, duration: 0.6 } as 
 /** Hover y foco en la repisa: cuánto sube el producto, en unidades del dibujo (200 de ancho). */
 export const LIFT_DISTANCE = 5;
 export const LIFT_SPRING = { stiffness: 260, damping: 32 } as const;
+
+/** Luz que sigue al puntero: suave y sin rebote. */
+export const LIGHT_SPRING = { stiffness: 110, damping: 24 } as const;
+/** Recorrido de los reflejos (respecto al ancho del envase) y del degradado de la tapa. */
+export const LIGHT_TRAVEL = 0.05;
+export const LIGHT_CAP_SHIFT = 0.08;

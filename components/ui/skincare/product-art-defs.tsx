@@ -1,4 +1,8 @@
+"use client";
+
+import { motion, useTransform, type MotionValue } from "motion/react";
 import { hexRgb, mixRgb, toCss, WHITE, type RGB } from "@/lib/skincare/color";
+import { LIGHT_CAP_SHIFT } from "@/lib/skincare/motion";
 
 type ProductArtDefsProps = {
   id: string;
@@ -7,12 +11,15 @@ type ProductArtDefsProps = {
   bodyAlpha: number;
   cap: string;
   liquid: string;
+  light: MotionValue<number>;
 };
 
 /** Degradados, filtro y recorte de un envase; `id` evita choques entre productos. */
-export function ProductArtDefs({ id, bodyPath, color, bodyAlpha, cap, liquid }: ProductArtDefsProps) {
+export function ProductArtDefs({ id, bodyPath, color, bodyAlpha, cap, liquid, light }: ProductArtDefsProps) {
   const capColor = hexRgb(cap);
   const liquidColor = hexRgb(liquid);
+  const capStart = useTransform(light, (value) => value * LIGHT_CAP_SHIFT);
+  const capEnd = useTransform(light, (value) => 1 + value * LIGHT_CAP_SHIFT);
 
   return (
     <defs>
@@ -29,7 +36,7 @@ export function ProductArtDefs({ id, bodyPath, color, bodyAlpha, cap, liquid }: 
         <stop offset="0.95" stopColor={toCss(mixRgb(color, WHITE, 0.14), 0.9, bodyAlpha)} />
         <stop offset="1" stopColor={toCss(color, 0.5, bodyAlpha)} />
       </linearGradient>
-      <linearGradient id={`${id}-cap`} x1="0" x2="1">
+      <motion.linearGradient id={`${id}-cap`} x1={capStart} x2={capEnd}>
         <stop offset="0" stopColor={toCss(capColor, 0.4)} />
         <stop offset="0.1" stopColor={toCss(capColor, 0.7)} />
         <stop offset="0.22" stopColor={toCss(mixRgb(capColor, WHITE, 0.6))} />
@@ -38,7 +45,7 @@ export function ProductArtDefs({ id, bodyPath, color, bodyAlpha, cap, liquid }: 
         <stop offset="0.85" stopColor={toCss(capColor, 0.62)} />
         <stop offset="0.93" stopColor={toCss(mixRgb(capColor, WHITE, 0.2), 0.9)} />
         <stop offset="1" stopColor={toCss(capColor, 0.4)} />
-      </linearGradient>
+      </motion.linearGradient>
       <linearGradient id={`${id}-capv`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#fff" stopOpacity="0.3" />
         <stop offset="0.2" stopColor="#fff" stopOpacity="0" />
