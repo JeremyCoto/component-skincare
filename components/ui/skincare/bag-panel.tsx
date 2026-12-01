@@ -7,6 +7,7 @@ import { bagCount, bagSubtotal, lineKey } from "@/lib/skincare/bag";
 import { BAG_PANEL_TRANSITION, FADE } from "@/lib/skincare/motion";
 import type { BagLine } from "@/types/bag";
 import { BagLineItem } from "./bag-line-item";
+import { RollingPrice } from "./rolling-price";
 
 type BagPanelProps = {
   lines: BagLine[];
@@ -103,8 +104,7 @@ export function BagPanel({ lines, currency, onClose, onQuantityChange, onRemove 
               <div className="flex items-baseline justify-between text-[17px] font-semibold tracking-[-0.01em] tabular-nums">
                 <span>Subtotal</span>
                 <span>
-                  {currency}
-                  {bagSubtotal(lines).toFixed(2)}
+                  <RollingPrice value={bagSubtotal(lines)} currency={currency} />
                 </span>
               </div>
               <p className="mt-1 text-[14px] text-[#6f6a64]">Free delivery, arrives in 2 to 3 days</p>

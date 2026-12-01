@@ -10,6 +10,7 @@ import { ProductAccordion } from "./product-accordion";
 import { ProductRating } from "./product-rating";
 import { ProductStage } from "./product-stage";
 import { PurchaseControls } from "./purchase-controls";
+import { RollingPrice } from "./rolling-price";
 import { SizePicker } from "./size-picker";
 
 type ProductDetailProps = {
@@ -71,13 +72,11 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
 
           <div className="mt-6 flex items-baseline gap-2.5 tabular-nums">
             <span className="text-[24px] font-semibold tracking-[-0.01em]">
-              {currency}
-              {price.toFixed(2)}
+              <RollingPrice value={price} currency={currency} />
             </span>
             {product.compareAt && (
               <span className="text-[17px] text-[#8f8982] line-through">
-                {currency}
-                {(product.compareAt * (price / product.price)).toFixed(2)}
+                <RollingPrice value={product.compareAt * (price / product.price)} currency={currency} />
               </span>
             )}
           </div>

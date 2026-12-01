@@ -7,6 +7,7 @@ import { sizePrice } from "@/lib/skincare/price";
 import type { BagLine } from "@/types/bag";
 import { ProductArt } from "./product-art";
 import { QuantityStepper } from "./quantity-stepper";
+import { RollingPrice } from "./rolling-price";
 
 type BagLineItemProps = {
   line: BagLine;
@@ -36,8 +37,7 @@ export function BagLineItem({ line, currency, onQuantityChange, onRemove }: BagL
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-[15px] leading-snug font-medium">{product.name}</h3>
             <span className="text-[15px] tabular-nums">
-              {currency}
-              {(sizePrice(product, size) * quantity).toFixed(2)}
+              <RollingPrice value={sizePrice(product, size) * quantity} currency={currency} />
             </span>
           </div>
           <p className="mt-0.5 text-[13px] text-[#6f6a64]">{size}</p>
