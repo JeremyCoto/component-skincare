@@ -1,47 +1,28 @@
 "use client";
 
-import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MAX_QUANTITY, MIN_QUANTITY } from "@/lib/skincare/bag";
 import { ADDED_LABEL_MS } from "@/lib/skincare/motion";
-
-const MIN_QUANTITY = 1;
-const MAX_QUANTITY = 9;
+import { QuantityStepper } from "./quantity-stepper";
 
 /** Cantidad y botón para añadir a la bolsa. */
 export function PurchaseControls({ onAdd }: { onAdd: (quantity: number) => void }) {
   const [quantity, setQuantity] = useState(MIN_QUANTITY);
   const [isAdded, setIsAdded] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const handleAdd = () => {
     onAdd(quantity);
     setIsAdded(true);
-    setTimeout(() => setIsAdded(false), ADDED_LABEL_MS);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setIsAdded(false), ADDED_LABEL_MS);
   };
 
   return (
     <div className="mt-7 flex items-stretch gap-3">
-      <div className="flex items-center rounded-xl border border-[#d9d4cd] bg-white">
-        <button
-          type="button"
-          aria-label="Decrease quantity"
-          onClick={() => setQuantity((current) => Math.max(MIN_QUANTITY, current - 1))}
-          className="grid h-full w-11 place-items-center rounded-l-xl text-[#111111] transition-colors active:bg-black/[0.06] disabled:text-[#d9d4cd]"
-          disabled={quantity === MIN_QUANTITY}
-        >
-          <Minus className="size-4" />
-        </button>
-        <span className="w-7 text-center text-[17px] tabular-nums" aria-live="polite">
-          {quantity}
-        </span>
-        <button
-          type="button"
-          aria-label="Increase quantity"
-          onClick={() => setQuantity((current) => Math.min(MAX_QUANTITY, current + 1))}
-          className="grid h-full w-11 place-items-center rounded-r-xl text-[#111111] transition-colors active:bg-black/[0.06]"
-        >
-          <Plus className="size-4" />
-        </button>
-      </div>
+      <QuantityStepper value={quantity} max={MAX_QUANTITY} onChange={setQuantity} />
       <button
         type="button"
         onClick={handleAdd}

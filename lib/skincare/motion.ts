@@ -20,3 +20,6 @@ export const BAG_BUMP_KEYFRAMES: Keyframe[] = [
 ];
 export const BAG_BUMP_OPTIONS: KeyframeAnimationOptions = { duration: 320, easing: "ease-out" };
 export const ADDED_LABEL_MS = 1800;
+
+/** Panel de la bolsa: el mismo spring, sin rebote. */
+export const BAG_PANEL_TRANSITION = { type: "spring", bounce: 0, duration: 0.5 } as const;

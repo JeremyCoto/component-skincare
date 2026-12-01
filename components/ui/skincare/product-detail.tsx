@@ -16,7 +16,7 @@ type ProductDetailProps = {
   product: Product;
   currency: string;
   onClose: () => void;
-  onAdd: (quantity: number) => void;
+  onAdd: (size: string, quantity: number) => void;
 };
 
 export function ProductDetail({ product, currency, onClose, onAdd }: ProductDetailProps) {
@@ -77,7 +77,7 @@ export function ProductDetail({ product, currency, onClose, onAdd }: ProductDeta
           </p>
 
           <SizePicker product={product} currency={currency} value={size} onChange={setSize} />
-          <PurchaseControls onAdd={onAdd} />
+          <PurchaseControls onAdd={(quantity) => onAdd(size, quantity)} />
 
           <dl className="mt-6 grid gap-1 text-[14px] leading-snug">
             <div className="flex gap-2">
