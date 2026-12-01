@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
+import { animate, useMotionValue, useReducedMotion } from "motion/react";
 import {
   ARRIVAL_SPIN,
   DRAG_DECELERATION,
@@ -33,14 +33,17 @@ export function useProductSpin(productId: string, direction: Direction, isClosin
   const spin = useMotionValue(0);
   const drag = useRef<Drag | null>(null);
 
-  const [isBack, setIsBack] = useState(false);
-
-  useMotionValueEvent(spin, "change", (turns) => setIsBack(isBackSide(turns)));
+  /** Posición en la que termina el giro en curso. */
+  const target = useRef(0);
+  // Lado elegido, no el que se ve mientras gira. Cada producto empieza de frente.
+  const [side, setSide] = useState({ productId, isBack: false });
+  const isBack = side.productId === productId && side.isBack;
 
   useEffect(() => {
     // Cada producto llega con una vuelta y termina mirando al frente, en el sentido del cambio.
     const turns = spin.get();
     const front = direction < 0 ? Math.ceil(turns) - 1 : Math.floor(turns) + 1;
+    target.current = reduceMotion ? 0 : front;
     if (reduceMotion) {
       spin.jump(0);
       return;
@@ -85,13 +88,16 @@ export function useProductSpin(productId: string, direction: Direction, isClosin
     if (!current) return;
     const velocity = -pointerVelocity(current.samples) / DRAG_PX_PER_TURN;
     const projected = spin.get() + ((velocity / 1000) * DRAG_DECELERATION) / (1 - DRAG_DECELERATION);
-    animate(spin, snapToSide(projected), { ...DRAG_SETTLE, velocity });
+    target.current = snapToSide(projected);
+    setSide({ productId, isBack: isBackSide(target.current) });
+    animate(spin, target.current, { ...DRAG_SETTLE, velocity });
   };
 
   const flip = () => {
-    const target = snapToSide(spin.get()) + 0.5;
-    if (reduceMotion) spin.jump(target);
-    else animate(spin, target, DRAG_SETTLE);
+    target.current += 0.5;
+    setSide({ productId, isBack: isBackSide(target.current) });
+    if (reduceMotion) spin.jump(target.current);
+    else animate(spin, target.current, DRAG_SETTLE);
   };
 
   return {

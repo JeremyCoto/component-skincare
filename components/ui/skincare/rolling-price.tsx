@@ -36,7 +36,7 @@ export function RollingPrice({ value, currency }: RollingPriceProps) {
         {currency}
         {text}
       </span>
-      <span aria-hidden className="tabular-nums">
+      <span aria-hidden className="whitespace-nowrap tabular-nums">
         {currency}
         {[...text].map((character, index) => {
           // La posición se cuenta desde la derecha para que cada cifra conserve su lugar.
